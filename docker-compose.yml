@@ -1,0 +1,72 @@
+name: comp3123-assignment2-101570138
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks: [database]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/comp3123_assignment2}
+      JWT_SECRET: ${JWT_SECRET:?Run node scripts/setup.mjs first}
+      PORT: 3000
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      JWT_TTL_SECONDS: ${JWT_TTL_SECONDS:-3600}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      AUTH_RATE_LIMIT: ${AUTH_RATE_LIMIT:-15}
+      AUTH_RATE_WINDOW_MS: ${AUTH_RATE_WINDOW_MS:-900000}
+      TRUST_PROXY: 0
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - uploaded-pictures:/app/uploads
+      - application-logs:/app/logs
+    networks: [default, database]
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api/v1
+    restart: unless-stopped
+    ports: ["127.0.0.1:${FRONTEND_PORT:-8080}:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+  mongo-express:
+    image: mongo-express:1.0.2
+    restart: unless-stopped
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USER:?Run node scripts/setup.mjs first}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD:?Run node scripts/setup.mjs first}
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
+    ports: ["127.0.0.1:8081:8081"]
+    networks: [default, database]
+    depends_on:
+      mongo:
+        condition: service_healthy
+volumes:
+  mongo-data:
+  uploaded-pictures:
+  application-logs:
+networks:
+  database:
+    internal: true
