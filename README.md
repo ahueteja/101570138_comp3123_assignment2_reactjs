@@ -217,17 +217,17 @@ The live test creates disposable `e2e_*` users, verifies 47 API responses plus a
 
 Import `backend/postman/COMP3123_Assignment2.postman_collection.json` into Postman. See [Postman screenshot guide](docs/POSTMAN_SCREENSHOTS.md). Run requests 01–23 with fresh usernames, selecting the sample image for request 09. Request 24 is a separate rate-limit demonstration. The collection automatically saves token and employee variables during the run; clear token values before exporting or sharing.
 
-See [verification report](docs/VERIFICATION.md), [submission checklist](docs/SUBMISSION_CHECKLIST.md), [learning walkthrough](docs/LEARNING_WALKTHROUGH.md), and `evidence/` for actual screenshots. [AI assistance record](docs/AI_USAGE.md) documents this session's assistance; the official D2L AI Usage Declaration must still be completed by the student.
+See [verification report](docs/VERIFICATION.md), [submission checklist](docs/SUBMISSION_CHECKLIST.md), [learning walkthrough](docs/LEARNING_WALKTHROUGH.md), and `evidence/` for actual screenshots. The completed D2L AI Usage Declaration is supplied as `aud.pdf` in the local submission package. Review it and upload it with the assignment.
 
 ## Known limitations and remaining submission work
 
-- Postman GUI screenshots are left to the student at their request; Newman results are included but are not GUI screenshots.
+- 22 actual Postman GUI screenshots were captured on December 6 and included in local submission ZIPs. Upload and rate-limit evidence also exists in the earlier UI/API verification.
 - The disposable test-account password-hash screenshot was captured after explicit student approval. It is included in local submission ZIPs and ignored by Git, so it is not published to public GitHub.
 - Rate limits use an in-memory store and reset on backend restart. Docker is a local marking setup, not a public production deployment.
 - MongoDB is isolated on a private Docker network and not host-exposed; the local Mongo service does not enable database-level credentials. Add scoped credentials, HTTPS, backups, and managed storage for a real deployment.
 - Uploaded images have random public static URLs, as permitted by the brief; knowing the URL permits fetching a picture without a JWT.
 - External Google Fonts are optional styling; the app falls back to system fonts without network access.
-- AI-generated code must be reviewed and understood by the student. The source was developed locally on November 26 and published to this repository on December 6. Publication commits group backend, frontend, and deployment/documentation; they do not recreate the full local development history.
+- AI-generated code must be reviewed and understood by the student. The source was developed locally on November 26 and published on December 6. Publication commits group backend, frontend, and deployment/documentation; they do not recreate the full local development history.
 
 Submission screenshots and local marking credentials are supplied in the local Evidence ZIP; generated evidence is excluded from the public repository. Set the Postman collection variable `demoPassword` from your private root `.env` before running it.
 

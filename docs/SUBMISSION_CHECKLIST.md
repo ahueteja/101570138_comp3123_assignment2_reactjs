@@ -21,9 +21,9 @@
 
 ## Student completion steps
 
-- [ ] Capture the 8 Postman GUI screenshots using `docs/POSTMAN_SCREENSHOTS.md`. Save under `evidence/postman/`.
+- [x] Captured 22 actual Postman GUI screenshots on December 6, including all eight core screenshots; saved under `evidence/postman/`.
 - [ ] Review code and `docs/LEARNING_WALKTHROUGH.md`; practice the two-user scenario.
-- [ ] Complete the official AI Usage Declaration from D2L. `docs/AI_USAGE.md` is a factual draft record, not the official form.
+- [x] Completed the original D2L declaration form as `aud.pdf`, adapted from the form used for COMP3074 to COMP3123 Assignment 2. Review and upload it with the assignment.
 - [ ] After adding screenshots, run `python3 scripts/package_submission.py` again.
 - [ ] Upload the requested ZIPs/screenshots/collection and repository links to the course submission page. No course upload has been performed by Codex.
 
@@ -34,7 +34,7 @@ Created beside the project folder in `outputs/`:
 - `101570138_COMP3123_Assignment2_Project.zip`: canonical combined layout for Docker.
 - `101570138_COMP3123_Assignment2_Backend.zip`: backend source only.
 - `101570138_COMP3123_Assignment2_Frontend.zip`: frontend source only.
-- `101570138_COMP3123_Assignment2_Evidence.zip`: current screenshots and reports; currently missing manual Postman captures; approved hash evidence is included locally.
+- `101570138_COMP3123_Assignment2_Evidence.zip`: current screenshots and reports; now includes December 6 Postman captures; approved hash evidence is included locally.
 
 Every ZIP excludes `node_modules`/`node_module`, `.git`, actual `.env` files, build output, generated uploads and runtime logs. Safe `.env.example` files and deliberate log samples are included. The script validates ZIP integrity and writes `SHA256SUMS.txt`.
 

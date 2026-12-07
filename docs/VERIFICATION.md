@@ -1,6 +1,6 @@
 # Verification report — November 26, 2026
 
-All tests described as passed below were executed against this project. Screenshots show actual application/database states. No Postman GUI screenshot is claimed.
+All tests described as passed below were executed against this project. Screenshots show actual application/database states. Postman GUI screenshots were added on December 6.
 
 | Area | Result | Evidence |
 |---|---|---|
@@ -29,12 +29,12 @@ The browser's native viewport stopped at 811px despite requesting a narrower wid
 
 ## Important remaining items
 
-- Student chose to capture 5–8 Postman GUI screenshots manually. Exact instructions: `docs/POSTMAN_SCREENSHOTS.md`.
+- Completed December 6: 22 Postman GUI screenshots cover health, signup/login, employee CRUD/search, ownership rejection, and validation/authentication failures. Upload request 09 did not load in Postman and rate-limit request 24 was not repeated during this capture; earlier UI/API upload and rate-limit evidence remains available.
 - The password-hash screenshot was captured after explicit student approval and is included only in local ZIPs, not public GitHub.
-- Student must complete the official D2L AI Usage Declaration and upload the final deliverables.
+- The original D2L declaration form is now completed as `aud.pdf`; student must review it and upload the final deliverables.
 
 The integration suite creates disposable `e2e_*` users and removes its employees/images. Newman creates synthetic Postman accounts. A first collection run exposed a query export-format defect; it was corrected and a clean successful rerun is the included transcript. Those first-run synthetic accounts are harmless local test data. The two marking accounts can still be seeded/reused independently.
 
 ## Reverification — December 6, 2026
 
-Dependencies installed with npm ci; both installations reported zero known vulnerabilities. Frontend production build passed. All four backend tests passed, including the live integration test with 47 API responses. Docker images rebuilt and all four services are running. Frontend uses localhost:8085 because another project occupies 8080; FRONTEND_PORT is now configurable. Browser confirmed signup success, login success, protected redirect, and authenticated employee directory. Earlier screenshot evidence remains from November 26; this check does not claim all UI scenarios were repeated.
+Both npm ci installations succeeded with zero reported known vulnerabilities. Frontend production build passed. All four backend tests passed, including live integration with 47 API responses. Docker rebuilt successfully and all four services run. Browser verified signup, login, and authenticated directory. Frontend uses localhost:8085 because another project occupies 8080; FRONTEND_PORT is configurable. Earlier screenshots remain from November 26. Source published to GitHub on December 6.

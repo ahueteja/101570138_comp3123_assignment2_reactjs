@@ -16,3 +16,6 @@ evidence/mongodb/*hash*
 
 # Keep submission evidence and marking credentials local.
 evidence/
+
+# Completed personal course declaration is supplied in the local submission ZIP.
+/aud.pdf
